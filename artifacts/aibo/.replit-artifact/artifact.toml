@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "Aibo - AI Learning App"
+version = "1.0.0"
+id = "artifacts/aibo"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/" ]
+localPort = 23673
+
+[services.development]
+run = "pnpm --filter @workspace/aibo run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/aibo", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/aibo", "run", "serve" ]
+
+[services.env]
+PORT = "23673"
+BASE_PATH = "/"
