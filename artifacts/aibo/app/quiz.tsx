@@ -31,7 +31,7 @@ export default function QuizScreen() {
   const [qIndex, setQIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [answered, setAnswered] = useState(false);
-  const [correctCount, setCorrectCount] = useState(0);
+  const correctCountRef = useRef(0);
   const feedbackAnim = useRef(new Animated.Value(0)).current;
 
   if (!lesson) {
@@ -58,7 +58,7 @@ export default function QuizScreen() {
     const isCorrect = idx === question.correctIndex;
     if (isCorrect) {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      setCorrectCount((c) => c + 1);
+      correctCountRef.current += 1;
     } else {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
     }
@@ -79,9 +79,8 @@ export default function QuizScreen() {
       setAnswered(false);
       feedbackAnim.setValue(0);
     } else {
-      completeLesson(lessonId!, lesson.xp);
-      const totalCorrect = correctCount + (selected === question.correctIndex ? 1 : 0);
-      const finalCorrect = selected === question.correctIndex ? correctCount + 1 : correctCount;
+      const finalCorrect = correctCountRef.current;
+      completeLesson(lessonId ?? "", lesson.xp);
       router.replace({
         pathname: "/reward",
         params: {
@@ -95,16 +94,16 @@ export default function QuizScreen() {
     }
   }
 
-  function getOptionStyle(idx: number) {
-    if (!answered) return styles.option;
+  function getOptionStyle(idx: number): object[] {
+    if (!answered) return [styles.option];
     if (idx === question.correctIndex) return [styles.option, styles.optionCorrect];
     if (idx === selected && idx !== question.correctIndex)
       return [styles.option, styles.optionWrong];
     return [styles.option, styles.optionDim];
   }
 
-  function getOptionTextStyle(idx: number) {
-    if (!answered) return styles.optionText;
+  function getOptionTextStyle(idx: number): object[] {
+    if (!answered) return [styles.optionText];
     if (idx === question.correctIndex) return [styles.optionText, styles.optionTextCorrect];
     if (idx === selected && idx !== question.correctIndex)
       return [styles.optionText, styles.optionTextWrong];

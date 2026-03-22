@@ -1,0 +1,69 @@
+You are now in the final stabilization phase.
+
+IMPORTANT:
+- Do not rebuild the app from scratch.
+- Do not change the working language flow.
+- Do not break any currently working screens.
+- Focus only on fixing incomplete or broken parts.
+- Polish the app end-to-end so it feels finished, stable, and production-ready.
+
+CURRENT STATUS:
+- Language selection is working.
+- Some onboarding / navigation is working.
+- The quiz is not fully playable.
+- XP is not being recorded correctly.
+- Some reward / progress logic may still be incomplete.
+- The app is around 60% complete, so only finish what is missing.
+
+FINAL GOAL:
+Make the app fully functional and polished with no obvious errors.
+
+TASKS TO COMPLETE:
+1. Fix the quiz flow completely:
+   - Question display
+   - Answer selection
+   - Correct / incorrect feedback
+   - Next question navigation
+   - Final score screen
+   - Return to home or next lesson
+   - Ensure the quiz can actually be played from start to finish
+
+2. Fix XP recording:
+   - XP should increase when the user completes quiz / lesson actions
+   - XP must persist correctly in state
+   - Home screen must display updated XP
+   - Reward screen must show the earned XP clearly
+
+3. Verify lesson progress:
+   - Lesson completion should be tracked
+   - Completed lessons should update the path / state
+   - Current lesson should unlock properly
+
+4. Polish end-to-end UX:
+   - Smooth transitions
+   - Clear button states
+   - No dead buttons
+   - No broken navigation
+   - No incomplete placeholders visible to the user unless unavoidable
+
+5. Keep language support intact:
+   - Do not break existing language switching
+   - UI text should still update based on selected language
+
+6. Improve reliability:
+   - Add safe defaults
+   - Prevent crashes from missing state
+   - Handle edge cases gracefully
+
+CONSTRAINTS:
+- Make minimal changes only where needed.
+- Prefer fixing current code instead of rewriting.
+- Keep the app lightweight and mobile-friendly.
+- Do not introduce unnecessary new features.
+
+OUTPUT REQUIRED:
+- Fix the broken quiz system
+- Fix XP tracking
+- Ensure end-to-end flow works
+- Polish incomplete areas
+- Tell me exactly which files were changed and what was fixed
